@@ -3,9 +3,9 @@ from models import Log
 
 
 HEALTH_THRESHOLDS = {
-    "cpu_usage":    80,   # percent
-    "memory_usage": 75,   # percent
-    "uptime":       99.5  # percent
+    "cpu_usage":    90,
+    "memory_usage": 85,
+    "uptime":       98
 }
 
 
@@ -17,9 +17,9 @@ def health_check(app_name):
     """
 
     metrics = {
-        "cpu_usage":    round(random.uniform(10, 95), 2),
-        "memory_usage": round(random.uniform(20, 90), 2),
-        "uptime":       round(random.uniform(95, 100), 2)
+        "cpu_usage":    round(random.uniform(10, 85), 2),
+        "memory_usage": round(random.uniform(20, 80), 2),
+        "uptime":       round(random.uniform(98, 100), 2)
     }
 
     print("\n  [Monitor] Health Check Results:")

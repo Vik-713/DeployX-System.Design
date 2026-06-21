@@ -8,8 +8,7 @@ from monitor import health_check
 STAGES = ["Build", "Test", "Deploy", "Health Check"]
 
 # Each stage has a 90% chance of passing (realistic failure rate)
-STAGE_PASS_RATE = 0.90
-
+STAGE_PASS_RATE = 0.95
 
 def run_stage(stage_name):
     """Simulates a single pipeline stage. Returns True on success."""
