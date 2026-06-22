@@ -1,11 +1,14 @@
-import sqlite3
+import mysql.connector
 
-DB_PATH = "deployx.db"
-
+DB_CONFIG = {
+    "host":     "localhost",
+    "user":     "root",
+    "password": "yourpassword",
+    "database": "deployx"
+}
 
 def get_connection():
-    return sqlite3.connect(DB_PATH)
-
+    return mysql.connector.connect(**DB_CONFIG)
 
 def init_db():
     conn = get_connection()
@@ -13,43 +16,43 @@ def init_db():
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS applications (
-            id              INTEGER PRIMARY KEY AUTOINCREMENT,
-            name            TEXT    UNIQUE NOT NULL,
-            current_version TEXT    NOT NULL DEFAULT 'v1.0',
-            created_at      TEXT    NOT NULL
+            id              INT AUTO_INCREMENT PRIMARY KEY,
+            name            VARCHAR(255) UNIQUE NOT NULL,
+            current_version VARCHAR(50)  NOT NULL DEFAULT 'v1.0',
+            created_at      VARCHAR(50)  NOT NULL
         )
     """)
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS deployments (
-            id           INTEGER PRIMARY KEY AUTOINCREMENT,
-            app_name     TEXT NOT NULL,
-            version      TEXT NOT NULL,
-            status       TEXT NOT NULL,
-            stage_failed TEXT,
-            timestamp    TEXT NOT NULL
+            id           INT AUTO_INCREMENT PRIMARY KEY,
+            app_name     VARCHAR(255) NOT NULL,
+            version      VARCHAR(50)  NOT NULL,
+            status       VARCHAR(50)  NOT NULL,
+            stage_failed VARCHAR(50),
+            timestamp    VARCHAR(50)  NOT NULL
         )
     """)
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS configs (
-            id       INTEGER PRIMARY KEY AUTOINCREMENT,
-            app_name TEXT NOT NULL,
-            key      TEXT NOT NULL,
-            value    TEXT NOT NULL
+            id       INT AUTO_INCREMENT PRIMARY KEY,
+            app_name VARCHAR(255) NOT NULL,
+            key_name VARCHAR(255) NOT NULL,
+            value    VARCHAR(255) NOT NULL
         )
     """)
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS logs (
-            id        INTEGER PRIMARY KEY AUTOINCREMENT,
-            app_name  TEXT NOT NULL,
-            message   TEXT NOT NULL,
-            level     TEXT NOT NULL DEFAULT 'INFO',
-            timestamp TEXT NOT NULL
+            id        INT AUTO_INCREMENT PRIMARY KEY,
+            app_name  VARCHAR(255) NOT NULL,
+            message   TEXT         NOT NULL,
+            level     VARCHAR(20)  NOT NULL DEFAULT 'INFO',
+            timestamp VARCHAR(50)  NOT NULL
         )
     """)
 
     conn.commit()
     conn.close()
-    print("[DB] Database initialized successfully.")
+    print("[DB] MySQL database initialized successfully.")
